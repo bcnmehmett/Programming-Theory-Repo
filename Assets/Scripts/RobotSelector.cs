@@ -11,6 +11,18 @@ public class RobotSelector : MonoBehaviour
     
     private Robots selectedRobot;
 
+    // 
+    [SerializeField] private Transform testPoint;
+
+    //
+    public void MoveSelectedRobot()
+    {
+        if (selectedRobot != null && testPoint != null)
+        {
+            selectedRobot.MoveTo(testPoint.position);
+        }
+    }
+
     public void SelectRobot(int index)
     {
         if (index < 0 && index >= robots.Length)
