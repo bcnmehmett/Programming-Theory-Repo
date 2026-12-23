@@ -1,7 +1,11 @@
+using TMPro;
 using UnityEngine;
 
 public class RobotSelector : MonoBehaviour
 {
+    [SerializeField]
+    private TMP_Text energyText;
+
     [SerializeField]
     private Robots[] robots;
     
@@ -16,6 +20,7 @@ public class RobotSelector : MonoBehaviour
 
         selectedRobot = robots[index];
         selectedRobot.Identify();
+        UpdateEnergyUI();
     }
 
     public void PerformSelectedTask()
@@ -24,6 +29,23 @@ public class RobotSelector : MonoBehaviour
         {
             // POLYMORPHISM
             selectedRobot.PerformTask();
+            UpdateEnergyUI(); 
         }
+    }
+
+    // Seçili robotu yeniden sarj etme:
+    public void RechargeSelectedRobot()
+    {
+        if (selectedRobot != null)
+        {
+            selectedRobot.Recharge();
+            UpdateEnergyUI();
+        }
+    }
+
+
+    private void UpdateEnergyUI()
+    {
+        energyText.text = "Energy: " + selectedRobot.Energy + "/100";
     }
 }

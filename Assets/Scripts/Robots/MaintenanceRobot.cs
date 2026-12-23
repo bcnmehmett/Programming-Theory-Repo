@@ -3,9 +3,10 @@ using UnityEngine;
 // Inheritance
 public class MaintenanceRobot : Robots
 {
-    // POLYMORPHISM
-    public override void PerformTask()
+    protected override int TaskEnergyCost => 8;
+
+    protected override void ExecuteTask()
     {
-        Debug.Log("Yabani otlar temizleniyor...");
+        Debug.Log("Yabani otlar temizleniyor.");
     }
 }

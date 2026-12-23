@@ -3,9 +3,10 @@ using UnityEngine;
 // Inheritance
 public class IrrigatorRobot : Robots
 {
-    // Polymorphism
-    public override void PerformTask()
+    protected override int TaskEnergyCost => 5;
+
+    protected override void ExecuteTask()
     {
-        Debug.Log("Bitki sulanıyor...");
+        Debug.Log("Bitki sulanıyor.");
     }
 }

@@ -3,9 +3,10 @@ using UnityEngine;
 // Inheritance
 public class HarvesterRobot : Robots
 {
-    //POLYMORPHISM
-    public override void PerformTask()
+    protected override int TaskEnergyCost => 15;
+
+    protected override void ExecuteTask()
     {
-        Debug.Log("Ürün hasat ediliyor...");
+        Debug.Log("Ürün hasat ediliyor.");
     }
 }
