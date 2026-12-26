@@ -1,4 +1,3 @@
-using Unity.VectorGraphics;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -24,7 +23,7 @@ public class MenuManager : MonoBehaviour
         SetInstructionsVisible(false);
     }
     
-    // Abstraction
+    // ABSTRACTION
     private void SetInstructionsVisible(bool visible)
     {
         menuButtons.SetActive(!visible); // durumu tam tersine çevirir.
