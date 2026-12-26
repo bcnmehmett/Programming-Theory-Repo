@@ -1,12 +1,13 @@
 using UnityEngine;
 
-// Inheritance:
-public class SeederRobot : Robots
+// INHERITANCE
+public class SeederRobot : Robot
 {
     protected override int TaskEnergyCost => 10;
 
-    protected override void ExecuteTask()
+    // POLYMORPHISM
+    protected override bool ExecuteTask(GardenBed bed)
     {
-        Debug.Log("Tohum ekiliyor.");
+        return bed.TryPlant();
     }
 }

@@ -1,12 +1,13 @@
 using UnityEngine;
 
 // Inheritance
-public class HarvesterRobot : Robots
+public class HarvesterRobot : Robot
 {
     protected override int TaskEnergyCost => 15;
 
-    protected override void ExecuteTask()
+    protected override bool ExecuteTask(GardenBed bed)
     {
-        Debug.Log("Ürün hasat ediliyor.");
+        Debug.Log("Bu görev henüz geliştirilmedi.");
+        return false;
     }
 }

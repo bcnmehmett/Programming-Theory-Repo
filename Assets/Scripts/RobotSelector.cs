@@ -1,63 +1,85 @@
-using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.EventSystems;
+using TMPro;
 
 public class RobotSelector : MonoBehaviour
 {
-    [SerializeField]
-    private TMP_Text energyText;
+    [SerializeField] private Robot[] robots;
+    [SerializeField] private TMP_Text energyText;
+    [SerializeField] private Camera gameCamera;
+    [SerializeField] private LayerMask gardenLayers;
 
-    [SerializeField]
-    private Robots[] robots;
-    
-    private Robots selectedRobot;
+    private Robot selectedRobot;
+    private GardenBed selectedBed;
 
-    // 
-    [SerializeField] private Transform testPoint;
-
-    //
-    public void MoveSelectedRobot()
+    private void Update()
     {
-        if (selectedRobot != null && testPoint != null)
+        UpdateEnergyUI();
+
+        if (Mouse.current == null)
+            return;
+
+        if (Mouse.current.leftButton.wasPressedThisFrame)
         {
-            selectedRobot.MoveTo(testPoint.position);
+            if (EventSystem.current != null &&
+                EventSystem.current.IsPointerOverGameObject())
+                return;
+
+            SelectGardenBed();
         }
     }
 
     public void SelectRobot(int index)
     {
-        if (index < 0 && index >= robots.Length)
-        {
+        if (index < 0 || index >= robots.Length)
             return;
-        }
 
         selectedRobot = robots[index];
-        selectedRobot.Identify();
-        UpdateEnergyUI();
+    }
+
+    // ABSTRACTION
+    private void SelectGardenBed()
+    {
+        Ray ray = gameCamera.ScreenPointToRay(
+            Mouse.current.position.ReadValue()
+        );
+
+        if (Physics.Raycast(ray, out RaycastHit hit,
+            100f, gardenLayers))
+        {
+            GardenBed bed =
+                hit.collider.GetComponentInParent<GardenBed>();
+
+            if (bed != null)
+            {
+                selectedBed = bed;
+
+                Debug.Log("Yetiştirme alanı seçildi.");
+            }
+        }
     }
 
     public void PerformSelectedTask()
     {
-        if (selectedRobot != null)
+        if (selectedRobot != null && selectedBed != null)
         {
-            // POLYMORPHISM
-            selectedRobot.PerformTask();
-            UpdateEnergyUI(); 
+            selectedRobot.PerformTask(selectedBed);
         }
     }
 
-    // Seçili robotu yeniden sarj etme:
     public void RechargeSelectedRobot()
     {
         if (selectedRobot != null)
-        {
             selectedRobot.Recharge();
-            UpdateEnergyUI();
-        }
     }
-
 
     private void UpdateEnergyUI()
     {
-        energyText.text = "Energy: " + selectedRobot.Energy + "/100";
+        if (selectedRobot != null)
+        {
+            energyText.text = "Energy: "
+                + selectedRobot.Energy + "/100";
+        }
     }
 }

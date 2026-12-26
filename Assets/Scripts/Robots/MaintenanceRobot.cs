@@ -1,12 +1,13 @@
 using UnityEngine;
 
 // Inheritance
-public class MaintenanceRobot : Robots
+public class MaintenanceRobot : Robot
 {
     protected override int TaskEnergyCost => 8;
 
-    protected override void ExecuteTask()
+    protected override bool ExecuteTask(GardenBed bed)
     {
-        Debug.Log("Yabani otlar temizleniyor.");
+        Debug.Log("Bu görev henüz geliştirilmedi.");
+        return false;
     }
 }
